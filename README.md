@@ -17,11 +17,14 @@ A Gemini CLI and Google Antigravity Agent Skill encoding that system as a build 
 
 ## Installation
 
-Install from a local clone for **both** Gemini CLI and Google Antigravity, or into a project's
-shared `.agents/skills/awwwards/` folder:
+Install directly from GitHub or from a local clone for **both** Gemini CLI and Google
+Antigravity, or into a project's shared `.agents/skills/awwwards/` folder:
 
 ```sh
-# macOS / Linux (installs globally to ~/.gemini/skills/awwwards and ~/.gemini/config/skills/awwwards)
+# macOS / Linux (one-liner)
+curl -fsSL https://raw.githubusercontent.com/KunalDev11/awwwards-gemini/main/install.sh | sh
+
+# Or from a local clone (global Gemini CLI + Antigravity)
 ./install.sh
 
 # Or install into a project (shared by Gemini CLI & Antigravity)
@@ -29,7 +32,10 @@ shared `.agents/skills/awwwards/` folder:
 ```
 
 ```powershell
-# Windows PowerShell (installs globally for both Gemini CLI and Antigravity)
+# Windows PowerShell (one-liner)
+irm https://raw.githubusercontent.com/KunalDev11/awwwards-gemini/main/install.ps1 | iex
+
+# Or from a local clone (global Gemini CLI + Antigravity)
 .\install.ps1
 
 # Or install into a project (shared by Gemini CLI & Antigravity)

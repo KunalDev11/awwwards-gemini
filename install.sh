@@ -10,12 +10,14 @@
 # Environment overrides:
 #   GEMINI_SKILLS_DIR       (default: $HOME/.gemini/skills)
 #   ANTIGRAVITY_SKILLS_DIR  (default: $HOME/.gemini/config/skills)
-#   AWWWARDS_GEMINI_REPO    (optional remote git repo URL when run outside checkout)
+#   AWWWARDS_GEMINI_REPO    (default: https://github.com/KunalDev11/awwwards-gemini.git)
 
 set -eu
 
 NAME="awwwards"
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" 2>/dev/null && pwd || pwd)"
+DEFAULT_REPO="https://github.com/KunalDev11/awwwards-gemini.git"
+REPO="${AWWWARDS_GEMINI_REPO:-$DEFAULT_REPO}"
 GEMINI_ROOT="${GEMINI_SKILLS_DIR:-$HOME/.gemini/skills}"
 ANTIGRAVITY_ROOT="${ANTIGRAVITY_SKILLS_DIR:-$HOME/.gemini/config/skills}"
 TARGET="all"
@@ -94,11 +96,8 @@ install_one() {
   printf '  awwwards skill -> %s\n' "$DEST"
   if [ -f "$SCRIPT_DIR/SKILL.md" ] && [ -f "$SCRIPT_DIR/GEMINI-COMPATIBILITY.md" ]; then
     install_from_local "$DEST"
-  elif [ -n "${AWWWARDS_GEMINI_REPO:-}" ]; then
-    install_from_git "$DEST" "$AWWWARDS_GEMINI_REPO"
   else
-    echo "  Run from a local awwwards-gemini checkout or set AWWWARDS_GEMINI_REPO." >&2
-    exit 1
+    install_from_git "$DEST" "$REPO"
   fi
 
   test -f "$DEST/SKILL.md"

@@ -10,7 +10,7 @@ param(
   [ValidateSet('all', 'gemini', 'antigravity', 'project')]
   [string]$Target = 'all',
   [string]$ProjectDir = '.',
-  [string]$RepoUrl = $env:AWWWARDS_GEMINI_REPO
+  [string]$RepoUrl = $(if ($env:AWWWARDS_GEMINI_REPO) { $env:AWWWARDS_GEMINI_REPO } else { 'https://github.com/KunalDev11/awwwards-gemini.git' })
 )
 
 $ErrorActionPreference = 'Stop'
